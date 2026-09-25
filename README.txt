@@ -1,4 +1,4 @@
-KO – GF Choice Rules (Stable Build v2.8.0)
+KO – GF Choice Rules (Stable Build v2.9.1)
 ==========================================
 
 Overview
@@ -113,8 +113,18 @@ Advanced Rules are currently front-end only (UX locking).
 
 Version
 -------
-Stable Build: v2.8.0
+Stable Build: v2.9.1
 - Human-readable Logic Mode labels
 - Trigger terminology aligned between Simple and Advanced
 - Miles/Kilometers numeric conversion via Unit Mode + Unit Field
 - jQuery-free front-end script
+
+2.9.1
+-----
+- Corrects the Gravity Forms validation callback: reads the form from the validation result and accepts the submission context as the second argument.
+- Existing simple rules now run for form-submit, api-submit and api-validate.
+- No saved rules, frontend behavior, or advanced-rule enforcement changes.
+
+Regression checks
+-----------------
+Run: php tests/validation.php ./ko-gf-choice-rules.php

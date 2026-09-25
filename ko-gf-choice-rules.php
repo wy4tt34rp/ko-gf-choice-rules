@@ -2,7 +2,7 @@
 /**
  * Plugin Name: KO – GF Choice Rules
  * Description: Hide/disable specific Gravity Forms choices based on other fields. Simple rules via admin UI + advanced multi-condition rules (value-based, ignoring “|price” suffix).
- * Version:     2.9.0
+ * Version:     2.9.1
  * Author:      KO
  * Text Domain: ko-gf-choice-rules
  */
@@ -627,7 +627,7 @@ class KO_GF_Choice_Rules {
             'ko-gf-lock-frontend',
             plugins_url( 'ko-gf-lock-frontend.js', __FILE__ ),
             [],
-            '2.9.0',
+            '2.9.1',
             true
         );
 
@@ -648,7 +648,14 @@ class KO_GF_Choice_Rules {
 
     /* ---------------- Validation (simple rules only) ---------------- */
 
-    public function validate_submission( $result, $form ) {
+    public function validate_submission( $result, $context = 'form-submit' ) {
+        // Gravity Forms passes the submission context as the second argument.
+        // The form belongs to the validation result in every supported context.
+        $form = isset( $result['form'] ) && is_array( $result['form'] ) ? $result['form'] : [];
+        if ( empty( $form['id'] ) ) {
+            return $result;
+        }
+
         $rules = get_option( self::OPT_SIMPLE, [] );
         if ( empty( $rules ) ) {
             return $result;
